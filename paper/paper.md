@@ -7,16 +7,44 @@ authors:
   - name: Sabrina Zander
     affiliation: 1
     orcid: 0009-0000-4569-6126
-    role: Writing – original draft
+    role: Organization, Documentation, Writing – original draft
   - name: Dominik Brilhaus
     orcid: 0000-0000-0000-0000
     affiliation: 2
     role: Conceptualization, Writing – review & editing
+  - name: Kevin Frey
+    orcid: 0000-0002-8510-6810
+    affiliation: 3
+    role: Developer
+  - name: Caroline Ott
+    orcid: 0000-0003-1512-9504
+    affiliation: 3
+    role: Developer
+  - name: Dennis Psaroudakis
+    orcid: 0000-0002-7521-798X
+    affiliation: 4
+    role: Conceptualization, Software
+  - name: Daniel Arend
+    affiliation: 5
+    orcid: 0000-0002-2455-5938
+    role: Conceptualization, Writing – review & editing
+  - name: Patrick König
+    orcid: 0000-0002-8948-6793
+    affiliation: 5        
+    role: Developer, Writing – review & editing
+
 affiliations:
   - name: MibiNet
     index: 1
   - name: CEPLAS
     index: 2
+  - name: CSBiology
+    index: 3
+  - name: SNP2Prot
+    index: 4
+  - name: Leibniz Institute for Plant Genetics and Crop Plant Research (IPK) Gatersleben, Germany
+    index: 5
+    ror: 02skbsp27
 date: 15 October 2026
 cito-bibliography: paper.bib
 event: ARC-Portal Hackathon
@@ -34,27 +62,29 @@ authors_short: Zander \emph{et al.}
 # Introduction
 
 ## 1.1 Background
-Annotated Research Contexts (ARCs) are currently distributed across a central DataHUB (PLANTdataHUB, Freiburg) and several on-premise instances (HHU, UoC, RPTU, IPK and others). The existing access layer is a customised GitLab interface. For non-technical users such as PIs, journal reviewers or external collaborators, it is complex and confusing: finding ARCs requires GitLab knowledge, there is no search across instances, and the scientific metadata inside an ARC (samples, processes, protocols, ontology terms) cannot be searched at all.
+
+Annotated Research Contexts (ARCs) are currently distributed across a central DataHUB (PLANTdataHUB, Freiburg) and several on-premise instances (HHU, UoC, RPTU, IPK and others). The existing access layer is a customised GitLab interface. For users that are not specifically trained to work with ARCs and the DataHUB (e.g. PIs, journal reviewers or external collaborators), it is complex and confusing: finding and managing ARCs and user groups requires GitLab knowledge, there is no search across instances, and the scientific metadata search inside an ARC (samples, processes, protocols, ontology terms) can not be implemented with GitLab alone.
 
 ## 1.2 Goals
-The hackathon brought together developers, data stewards and infrastructure providers to design and prototype a unified, intuitive ARC Portal. Existing tools (ARCWebView, ARChigator, ARC Metadata Registry) should be integrated into one coherent access layer offering:
+
+The hackathon brought together developers, data stewards and infrastructure providers to design and prototype a unified, intuitive ARC Portal. Existing tools (ARCWebView, ARChigator, ARC Metadata Registry) should be integrated into one coherent platform offering:
 
 * federated search across all DataHUBs,
 * single sign-on via Keycloak,
 * user-friendly visualisation of ARC content,
-* no prior knowledge of ARCs or GitLab required.
+* a user-friendly experience with no prior knowledge of ARCs or GitLab required.
 
 Expected outcomes defined in the application:
 
-a working prototype of the ARC Portal aggregating ARCs from all DataHUBs,
-a prioritised feature roadmap,
-documentation (user, admin and developer) including a sustainability and open-source maintenance concept,
-this hackathon report.
+- a working prototype of the ARC Portal aggregating ARCs from all DataHUBs,
+- a prioritised feature roadmap,
+- documentation (user, admin and developer) including a sustainability and open-source maintenance concept,
+- this hackathon report.
 
 ### 1.3 Preparation and format
 
 Before the event, a schematic concept sketch illustrated the envisioned portal (Figure \ref{fig:concept}), and
-the concept was split into five sub-projects (milestones in the `ARC-Portal` repository):
+the concept was split into five sub-projects (milestones in the [`ARC-Portal` repository](https://github.com/nfdi4plants/ARC-Portal/milestones)):
 
 ![Schematic concept sketch of the ARC Portal prepared before the hackathon, with the four portal sub-projects and the existing components they should build on. \label{fig:concept}](./figures/concept-sketch.png)
 
@@ -81,9 +111,7 @@ expertise:
 Documentation and roadmap (sub-project 5) were not handled by a separate group but by each group
 in the documentation session on day 3 and in the joint wrap-up.
 
-The scope was also narrowed deliberately for the time available: the prototype targets the
-official PLANTdataHUB plus one additional DataHUB instead of all DataHUBs, and single sign-on via
-Keycloak was postponed (see Section 3).
+The scope was also narrowed deliberately for the time available: the prototype targets the central PLANTdataHUB plus one additional DataHUB instead of all DataHUBs, and single sign-on via Keycloak was postponed (see Section 3).
 
 # Results
 
@@ -92,9 +120,10 @@ backend/API group and the UI group created three new repositories:
 
 | Repository | Focus | Technology | State after the hackathon |
 |---|---|---|---|
-| `arc-portal-ui` | Portal frontend: DataHUB dashboard, ARC dashboard, provenance explorer | React 19, TypeScript, Vite, Primer React, `@nfdi4plants/arctrl`, `@nfdi4plants/arc-web-view`, ELK | Working prototype, deployed via GitHub Pages; ~250 commits, ~40 PRs (12 to 16 Oct) |
-| `arc-portal-api` | Read-only REST API over ARC RO-Crate metadata in a triple store | Python 3.12, Litestar, Apache Jena Fuseki, MCP | Implemented and tested against an example ARC |
-| `arc-portal-backend` | Architecture of the metadata ingestion and query backend | Documentation (architecture, roadmap) | Architecture and roadmap only; no code yet (intentionally) |
+| [`arc-portal-backend`](https://github.com/nfdi4plants/arc-portal-backend ) | Architecture of the metadata ingestion and query backend | Documentation (architecture, roadmap) | Architecture and roadmap only; no code yet (intentionally) |
+| [`arc-portal-api`](https://github.com/nfdi4plants/arc-portal-api) | Read-only REST API over ARC RO-Crate metadata in a triple store | Python 3.12, Litestar, Apache Jena Fuseki, MCP | Implemented and tested against an example ARC |
+| [`arc-portal-ui`](https://github.com/nfdi4plants/arc-portal-ui) | Portal frontend: DataHUB dashboard, ARC dashboard, provenance explorer | React 19, TypeScript, Vite, Primer React, `@nfdi4plants/arctrl`, `@nfdi4plants/arc-web-view`, ELK | Working prototype, deployed via GitHub Pages
+
 
 ```mermaid
 flowchart LR
@@ -113,30 +142,36 @@ flowchart LR
 
 ### 2.1 User stories
 
-User stories were collected at the beginning of the event and recorded in
-`ARC-Portal/User_Stories/user_stories.md`. They cover four personas: PIs and consortium speakers
-(little or no ARC knowledge, little time, no tool installation), journal reviewers (one ARC link
-from a manuscript), ARC users (create ARCs themselves) and data stewards.
 
-| # | User story | Coverage after the hackathon |
-|---|---|---|
-| US1 | As a PI I want to find all ARCs of my group (all visibilities, all DataHUB instances, by group membership). | **Partial (UI):** organisation browser with "Your organisations", "Your repos" filter after login; two DataHUBs supported. |
-| US2 | As a journal reviewer I want to see one ARC in a nice visualisation (README with clickable links, process graphs, easy file browsing/download). | **Prototype (UI):** ARC dashboard with investigation dashlets, embedded ARC Web View and provenance explorer. Note from the discussion: most of US2 belongs into the ARCWebView itself, so it can be reused e.g. in Invenio/ARChive. |
-| US3 | As a user I want to see all ARCs related to my research project (search by metadata such as organism or method, and see *where* in the ARC the match was found). | **Partial:** API offers full-text search, facets and ISA-aware filters (organism, measurement technique, factor, characteristic, parameter). UI search is still limited to GitLab project name, path and description. |
-| US4 | As the speaker of a consortium (CEPLAS, MibiNet, ...) I want to see who in the consortium created ARCs for their project. | **Not covered.** API has `persons`/`organizations` endpoints that could support it. Discussion: possibly a plugin for supervisors; search by user name vs. creator still open. |
-| US5 | As a user I want to host ARCs on different DataHUB instances and overlook all of them in one place (one login, all instances). | **Partial (UI):** multi-DataHUB, multi-account support; one login per DataHUB (token), not yet SSO. |
-| US6 | Show all ARCs that person XY contributed to (by DataHUB member name or ISA contact). | **Partial (API):** `GET /arcs?person=<name or ORCID>` filters by ISA contacts. Not in the UI yet. |
-| US7 | Show all ARCs that are published with a DOI. | **Not covered.** API exposes `publications`; a DOI filter and ARChive link are missing. |
-| US8 | Get a graphical (clickable) overview of how items in the ARC are connected. | **Prototype (UI):** provenance explorer (ELK graph, breadcrumbs, expandable nodes, zoom). |
-| US9 | Click-download all dataset, protocol files and metadata related to a selected set of samples. | **Not covered.** API `files` and lineage-aware sample queries are a possible basis. |
-| US10 | Trace back the origin of selected datasets. | **Partial:** provenance explorer (UI); lineage-aware filters (API); "paths from input samples to results" is a core use case of the backend design. |
-| US11 | Visually follow the development of my ARC over commits (growing tables, process graph, validation results). | **Not covered.** Historical graph browsing is explicitly deferred in the backend design. |
-| US12 | See what changed between one commit and another. | **Not covered** (see US11). |
+
+They cover three personas: 
+
+  - external users (e.g. journal reviewers and collaborators): no ARC and DataHUB knowledge, no direct DataHUB interaction, no DataHUB account
+  - group heads (e.g. PIs of research groups and consortium speakers): basic or no ARC and DataHUB knowledge, little DataHUB interaction, DataHUB account, limited time, no tool installation
+  - ARC users, incl. data stewards: trained on ARC and DataHUB usage, DataHUB account
+
+Although most user requirements can be assigned to several persona groups, this should help exemplify the needs and interaction with the platform. 
+
+
+| US#  | Persona             | Story | Coverage after the hackathon |
+|-----|---------------------|-------|-----------------------------|
+US01 | As an external user | <li> I want to see one ARC in a nicely presented (README with clickable links, process graphs, easy file browsing/download). </li> <li> I want to follow a one-click link (e.g. in a publication) to reach an interactive ARC view </li> | **Prototype (UI):** ARC dashboard with investigation dashlets, embeddedARC Web View and provenance explorer. Note from the discussion: most of US2 belongs into the ARCWebView itself, so it can be reused e.g. in Invenio/ARChive. **EDIT:** ARCWebView was updated with a graph view and possible synchronisation between graph- and file view. | 
+US02 | As an external user | I want to click-download all dataset, protocol files and metadata related to a selected set of samples. | **Not covered.** API `files` and lineage-aware sample queries are a possible basis. |
+US04 | US03 | As a group head     | <li> I want to see who in the consortium (CEPLAS, MibiNet, ...) created ARCs for their project. </li><li> I want to find all ARCs of my group (all visibilities, all DataHUB instances, by group membership). | <li> **Partial (UI):** organisation browser with "Your organisations", "Your repos" filter after login; two DataHUBs supported. </li> <li> **Not covered.** API has `persons`/`organizations` endpoints that could support it. Discussion: possibly a plugin for supervisors; search by user name vs. creator still open. (https://github.com/nfdi4plants/arc-portal-ui/issues/40) </li> |
+US04 | As a group head     | I want a list of all ARCs that person XY contributed to (by DataHUB member name or ISA contact). | **Partial (API):** `GET /arcs?person=<name or ORCID>` filters by ISA contacts. Not in the UI yet. (https://github.com/nfdi4plants/arc-portal-ui/issues/41) |
+US05 | As a group head     | I want a list of all ARCs that are published om ARChive with a DOI. | **Not covered.** API exposes `publications`; a DOI filter and ARChive link are missing. |
+US06 | As an ARC user      | <li> I want to see all ARCs related to my research topic of interest. </li><li> I want to search ARCs by metadata such as organism or method, and see *where* in the ARC the match was found. </li> | **Partial:** API offers full-text search, facets and ISA-aware filters (organism, measurement technique, factor, characteristic, parameter). UI search is still limited to GitLab project name, path and description. |
+US07 | As an ARC user      | I want to host ARCs on different DataHUB instances and overlook all of them in one place (one login, all instances). | **Partial (UI):** multi-DataHUB, multi-account support; one login per DataHUB (token), not yet SSO. |
+US08 | As an ARC user      | I want to get a graphical (clickable) overview of how items in the ARC are connected. | **Prototype (UI):** provenance explorer (ELK graph, breadcrumbs, expandable nodes, zoom). |
+US09 | As an ARC user      | I want to trace back the origin of selected datasets. | **Partial:** provenance explorer (UI); lineage-aware filters (API); "paths from input samples to results" is a core use case of the backend design. |
+US10 | As an ARC user      | <li> Visually follow the development of my ARC over commits (growing tables, process graph, validation results). </li><li> I want to recognized what (metadata) changed between one commit and another. </li>| **Not covered.** Historical graph browsing is explicitly deferred in the backend
+
 
 
 ### 2.2 Backend, database and API
 
 #### 2.2.1 `arc-portal-backend`: architecture
+
 https://github.com/nfdi4plants/arc-portal-backend 
 
 The backend group produced an architecture and roadmap for a **metadata-centric** portal backend
@@ -245,11 +280,22 @@ URL).
 
 https://github.com/nfdi4plants/arc-portal-ui
 
-The UI group built a working frontend prototype that talks **directly to the GitLab API of the
-DataHUBs from the browser** (no portal backend required) and loads each ARC's generated
-RO-Crate export for the detail views.
+#### UI Development and Design Decisions
 
-**DataHUB dashboard (entry page)** (Figure \ref{fig:datahub})
+Development of the user interface (UI) began in parallel with work on the user stories, backend, and database. Consequently, the results of these workstreams were not yet available when UI development started. To account for these uncertainties and enable progress during the hackathon, the UI team adopted a flexible, prototype-oriented approach based on three core design principles:
+
+1. **Minimize dependencies on unfinished infrastructure.** Since the planned backend APIs and database structures were not yet available, the UI prototype was designed to operate independently of them. Instead, the application interacted directly with the GitLab API, reusing existing authentication logic based on personal access tokens (PATs). As the prototype was implemented as a frontend-only application without a dedicated backend, PATs were stored in the browser. Users were explicitly informed about the associated security risks and the lack of production-level security guarantees. This approach was considered acceptable for the scope of the hackathon prototype but was not intended for production use.
+
+2. **Make informed assumptions about user requirements.** Without finalized user stories, the UI team focused on anticipated use cases and functionality that could reasonably be expected to remain relevant. This allowed initial UI development to proceed independently while leaving room for adjustments as requirements became clearer.
+
+3. **Prioritize reusability and integration with existing tools.** Technologies and dependencies were selected with the goal of reusing existing functionality and enabling future integration with tools such as ARCigator and ARCWebView. The main technologies included:
+   - **React:** For implementing the component-based user interface.
+   - **Primer Product UI:** For styling and reusable UI components.
+   - **ARCtrl:** For parsing and processing RO-Crate JSON data and metadata.
+
+These decisions allowed the UI team to make progress despite incomplete requirements and infrastructure. The resulting prototype provided a foundation for evaluating UI concepts and integrating outcomes from the other workstreams as they became available.
+
+**ARC dashboard (entry page)** (Figure \ref{fig:datahub})
 
 - Most-starred public ARCs, server-side search (project name, path, description) and an
   organisation (GitLab group) browser incl. subgroups, with paging, loading, empty, error and
@@ -287,11 +333,6 @@ RO-Crate export for the detail views.
 
 ![Embedded ARC Web View in the same ARC dashboard: folders and files of the ARC with download links. \label{fig:webview}](./figures/ui-03-arc-dashboard-webview.png)
 
-**Side project "ARCade":** a browser game in the ARC world (ARCitect, ARC Commander, Git LFS,
-ontology fragments, the "FAIR trader", ...) was developed as dashlets during the event and has
-since been moved into its own package/repository (`arc-rdg/ARCade`). TODO: decide how to present
-this (community/outreach, onboarding element).
-
 
 # Discussion
 
@@ -306,8 +347,7 @@ The three groups worked in parallel on different layers of the portal, and their
 complement each other but are not yet connected. The UI uses only the GitLab API and the RO-Crate
 export of each ARC. It can therefore browse ARCs across DataHUBs and visualise a single ARC, but
 it cannot search the scientific metadata across ARCs. The API can answer exactly these questions,
-for example which samples carry a certain factor or which ARCs a person contributed to (US3, US6,
-US10), but so far only for one example ARC. The backend architecture finally describes how all
+for example which samples carry a certain factor or which ARCs a person contributed to (US03, US0410), but so far only for one example ARC. The backend architecture finally describes how all
 ARCs would get into the triple store. The hackathon thereby made an important distinction
 explicit: discovery at repository level (names, groups, stars, visibility) can be done directly
 against GitLab, while metadata-centric search over samples, factors, protocols, ontology terms
@@ -325,8 +365,7 @@ instead of requiring a second upload. Whether ordinary Fuseki handles snapshot r
 nodes and the targeted scale of more than 100 million triples acceptably has not been tested yet.
 
 Closely related are the questions of access. As an interim solution for the postponed SSO, the
-prototype uses one GitLab personal access token per DataHUB. This works for developers but not
-for the target personas such as PIs and reviewers. Once private ARCs are included in the metadata
+prototype uses one GitLab personal access token per DataHUB. Once private ARCs are included in the metadata
 search, the backend must also ensure that users only see metadata they are allowed to see; this
 cannot be derived from the uploaded metadata alone and needs to be decided early. Federation
 raises a similar issue: direct browser access requires each GitLab instance to allow the portal
@@ -337,8 +376,13 @@ infrastructure providers or a server-side component.
 The goal of integrating existing tools into one access layer was only partly reached. The UI
 builds on arctrl and the ARC Web View, and the backend design reuses `arc-export`, whereas
 ARChigator, the ARC Metadata Registry and other DataPLANT components such as ARCSearch,
-DataHubClient and Keycloak are not used yet. The discussion of the reviewer
-story (US2) also showed that most visualisation features belong in the ARC Web View itself, so
+DataHubClient and Keycloak are not used yet.
+
+> [How should the arc-portal-ui reuse ARChigator or metadata registry for a portal like view? These are specialized views not meant to be reusable](/ZTKOZau9RCGLYnGYRxvINw)
+
+
+The discussion of the reviewer
+story (US01) also showed that most visualisation features belong in the ARC Web View itself, so
 that they become available in other places such as Invenio and the ARChive, while the portal
 embeds the Web View. A smaller point concerns result quality: the UI currently treats every
 repository as an ARC, so a simple check, for example for the presence of an RO-Crate export,
@@ -350,251 +394,12 @@ search to users who cannot or do not want to work with filters or SPARQL. To bec
 project, however, the code itself needs to be open: apart from `arc-portal-ui`, the repositories
 are currently private, and making them public and adding licences is a prerequisite for shared
 maintenance. Several user stories are not covered yet, namely consortium and person views in the
-UI (US4, US6), a DOI or publication filter (US7), the download of files for selected samples
-(US9) and the history and comparison of commits (US11, US12). User and admin documentation and the
+UI (US03, US04), a DOI or publication filter (US05), the download of files for selected samples
+(US02) and the history and comparison of commits (US10). User and admin documentation and the
 hand-over of responsibilities are also still open; these points are taken up in the plan.
 
 
-# Plan 
-
-## Meeting information 
-
-If you want to submit a preprint to BioHackrXiv, first check if your meeting is registered. You can find a list
-of meetings [here](https://index.biohackrxiv.org/meetings). If your meeting is missing, please contact your meeting
-organizers. The above list also provides information on the YAML fields with information about the meeting.
-
-The following fields need to be given:
-
-```YAML
-biohackathon_name: "BioHackathon Europe 2023"
-biohackathon_url:   "https://biohackathon-europe.org/"
-biohackathon_location: "Barcelona, Spain, 2023"
-group: Project 26
-git_url: https://github.com/yourOrganization/your_report_repo
-```
-
-The [BioHackrXiv meeting pages](https://index.biohackrxiv.org/meetings) provide content to use for the first
-three fields. The `git_url:` field must have the link to the GitHub repository with your preprint (draft).
-
-## Author information
-
-Information about the authors is given in the [YAML](https://en.wikipedia.org/wiki/YAML) format at the top of this template.
-For authors you provide their names, their affiliations. That is the minimum, but as BioHackrXiv is moving to a situation
-where more metadata is shared, and used by, for example, EuropePMC, adding additional information ie encouraged.
-
-BioHackathons is about hacking together, and the minimal number of authors for reports is two. This makes a minimal example
-look like this:
-
-```yaml
-authors:
-  - name: First Author
-    affiliation: 1
-  - name: Last Author
-    affiliation: 2
-affiliations:
-  - name: First Affiliation
-    index: 1
-  - name: ELIXIR Europe
-    index: 2
-```
-
-### Author identifiers
-
-Ideally, authors provide their [ORCID](https://orcid.org/) identifier. For affiliations, It is added with the `orcid:` field.
-So, and author record would look like this:
-
-```yaml
-authors:
-  - name: First Author
-    affiliation: 1
-    orcid: 0000-0000-0000-0000
-```
-
-### Research Organization Registry identifiers
-
-Matching the author identifier, the affiliations can be further specified with the
-[Research Organization Registry](https://ror.org/) (ROR) identifier.
-For example, this is the affiliation identifier can be added with the `ror:` field:
-
-```yaml
-affiliations:
-  - name: ELIXIR Europe
-    ror: 044rwnt51
-    index: 2
-```
-
-### Contributor Role Taxonomy
-
-A last feature since is minimal support for the Contributor Role Taxonomy (CRediT). You
-can specify the role of authors in writing the report with the `role:` field. However,
-the authors are responsible for selection the right terms from [CRediT](https://credit.niso.org/).
-An example looks like this:
-
-```yaml
-authors:
-  - name: First Author
-    affiliation: 1
-    orcid: 0000-0000-0000-0000
-    role: Conceptualization, Writing – review & editing
-```
-
-### A full examples
-
-A full example then has this structure:
-
-```yaml
-authors:
-  - name: First Author
-    affiliation: 1
-    role: Writing – original draft
-  - name: Last Author
-    orcid: 0000-0000-0000-0000
-    affiliation: 2
-    role: Conceptualization, Writing – review & editing
-affiliations:
-  - name: First Affiliation
-    index: 1
-  - name: ELIXIR Europe
-    ror: 044rwnt51
-    index: 2
-```
-
-# Formatting
-
-This document use Markdown and you can look at [this tutorial](https://www.markdowntutorial.com/).
-
-## Subsection level 2
-
-Please keep sections to a maximum of only two levels.
-
-## Tables
-
-Tables can be added in the following way, though alternatives are possible:
-
-```markdown
-Table: Note that table caption is automatically numbered and should be
-given before the table itself.
-
-| Header 1 | Header 2 |
-| -------- | -------- |
-| item 1 | item 2 |
-| item 3 | item 4 |
-```
-
-This gives:
-
-Table: Note that table caption is automatically numbered and should be
-given before the table itself.
-
-| Header 1 | Header 2 |
-| -------- | -------- |
-| item 1 | item 2 |
-| item 3 | item 4 |
-
-## Figures
-
-A figure is added with:
-
-```markdown
-![Caption for BioHackrXiv logo figure](./biohackrxiv.png)
-```
-
-This gives:
-
-![Caption for BioHackrXiv logo figure \label{figureCode}](./biohackrxiv.png)
-
-Figures can be scaled by adding the width or height to the Markdown like this:
-
-```markdown
-![Caption for BioHackrXiv logo figure](./biohackrxiv.png){ width=50px }
-```
-
-You can add cross references to figures by adding a LaTeX `\label{figureCode}` to
-the label of the Markdown figure and then use `\ref{figureCode}` to cite it:
-
-```markdown
-![Caption for BioHackrXiv logo figure \label{figureCode}](./biohackrxiv.png){ width=50px }
-```
-
-This way, we can cite Figure \ref{figureCode}.
-
-## Mermaid graphs
-
-[Mermaid](https://mermaid.js.org/) provides a solution to put diagrams in Markdown. BioHackrXiv
-added support for this in 2026. This is an example of embedding a graph:
-
-```mermaid
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
-```
-
-# Other main section on your manuscript level 1
-
-Lists can be added with:
-
-1. Item 1
-2. Item 2
-
-# Citation Typing Ontology annotation
-
-You can use [CiTO](http://purl.org/spar/cito/2018-02-12) annotations, as explained in [this BioHackathon Europe 2021 write up](https://raw.githubusercontent.com/biohackrxiv/bhxiv-metadata/main/doc/elixir_biohackathon2021/paper.md) and [this CiTO Pilot](https://www.biomedcentral.com/collections/cito).
-Using this template, you can cite an article and indicate _why_ you cite that article, for instance DisGeNET-RDF [@citesAsAuthority:Queralt2016].
-
-The syntax in Markdown is as follows: a single intention annotation looks like
-`[@usesMethodIn:Krewinkel2017]`; two or more intentions are separated
-with colons, like `[@extends:discusses:Nielsen2017Scholia]`. When you cite two
-different articles, you use this syntax: `[@citesAsDataSource:Ammar2022ETL; @citesAsDataSource:Arend2022BioHackEU22]`.
-
-Possible CiTO typing annotation include:
-
-* citesAsDataSource: when you point the reader to a source of data which may explain a claim
-* usesDataFrom: when you reuse somehow (and elaborate on) the data in the cited entity
-* usesMethodIn
-* citesAsAuthority
-* citesAsEvidence
-* citesAsPotentialSolution
-* citesAsRecommendedReading
-* citesAsRelated
-* citesAsSourceDocument
-* citesForInformation
-* confirms
-* documents
-* providesDataFor
-* obtainsSupportFrom
-* discusses
-* extends
-* agreesWith
-* disagreesWith
-* updates
-
-There is a general `cites` intention, but this is already implied and should be left out.
-
-# Results
-
-
-# Discussion
-
-...
-
 ## Acknowledgements
 
-...
+DA and PK were supported by the German Research Foundation (DFG) within the project “Establishment of the National Research Data Infrastructure (NFDI)” in the consortium FAIRagro (www.fairagro.net, project number 501899475) and DataPLANT(https://www.nfdi4plants.de/, project number 442077441).
 
-# References
-
-```{=latex}
-\AtEndDocument{%
-```
-
-# Appendices
-
-If you want the Appendix (-ces) to show up after the references, wrap them in 
-after the header, like done in this Markdown file. Look at the [source](paper.md)
-to see the exact structure.
-
-```{=latex}
-}
-```
